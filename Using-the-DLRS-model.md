@@ -1,4 +1,4 @@
-#summary Tutorial for DLRS and Delerious.
+Tutorial for DLRS and Delerious.
 
 =DLRS and Delirious =
 
