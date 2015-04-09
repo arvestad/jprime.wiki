@@ -1,4 +1,4 @@
-A tutorial for DLTRS and Deleterious
+A tutorial for DLTRS (also known as _Deleterious_).
 
 
 ## INTRODUCTION
@@ -6,6 +6,7 @@ A tutorial for DLTRS and Deleterious
 **DLTRS [=the model]** is a phylogenetic model for the evolution of a guest tree (_gene family_) inside a host tree (_species tree_). It models duplication, loss, lateral transfer (LGT) events, and sequence evolution with a relaxed molecular clock. It is strongly related to its sibling model, [DLRS DLRS], but extends the latter by incorporating support for transfer events.
 
 The evolution of the guest tree _G_ over the host tree _S_ can be envisioned as occurring in separate phases:
+
 1. _G_ is created by evolving down _S_ by means of duplication, loss and transfer events according to a birth-death-like process. Lineages branch deterministically at speciations. In case of an LGT, a receiving species lineage contemporary with (but excluding) the donor species lineage is uniformly selected.
 2. Using the clock-like times of _G_, relaxed branch lengths are obtained by multiplying each branch timespan with an _iid_ substitution rate according to a suitable distribution.
 3. Using _G_ and its branch lengths, sequence evolution occurs over the tree according to a substitution model of choice to produce guest family sequences. Possibly, site rate variation occurs according to a gamma distribution.
@@ -23,7 +24,12 @@ Hence the name DLTRS = duplications, losses, transfers, rates & sequence evoluti
   * a file with samples drawn from the posterior distribution.
   * a supplementary info file with settings, proposal acceptance ratios, etc.
 
-*Since so many properties of Deleterious are shared with Delirious, we will often refer to the [DLRS tutorial of the latter] in order to keep information comprehensive and up-to-date. If you want to get started quickly, we suggest that you download and try [DLTRS#EXAMPLES Example 1], which can be found below, and have a look at it while reading through the other parts of the guide.*
+*Since so many properties of Deleterious are shared with Delirious, we
+ will often refer to the [DLRS tutorial of the latter] in order to
+ keep information comprehensive and up-to-date. If you want to get
+ started quickly, we suggest that you download and try  Example 1
+ (below), which can be found below, and have a look at it while
+ reading through the other parts of the guide.* 
 
 
 ----
@@ -31,14 +37,16 @@ Hence the name DLTRS = duplications, losses, transfers, rates & sequence evoluti
 
 ## DOWNLOAD
 
-DLTRS is not distributed as a binary, but is included in the JPrIME JAR file, which can be obtained from the [http://code.google.com/p/jprime/downloads downloads page].
+DLTRS is not distributed as a binary, but is included in the JPrIME JAR file, which can be obtained from the [downloads page](http://code.google.com/p/jprime/downloads).
 
 
 ----
 ## REFERENCES
 
-DLTRS is currently under review.
-
+The best reference for the DLTRS software is currently
+* Sjostrand J, Tofigh A, Daubin V, Arvestad L, Sennblad B, Lagergren J
+  (2014) **[A Bayesian method for analyzing lateral gene transfer](http://sysbio.oxfordjournals.org/content/63/3/409)**. Syst
+  Biol 63(3), 409-420
 
 ----
 
