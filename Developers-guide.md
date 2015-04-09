@@ -31,7 +31,7 @@ As mentioned, the source code is under version control using Subversion (SVN). P
 ## Builds
 Builds are handled using the very competent (and alas complex)
 framework Maven. In particular, Maven takes care of all external
-dependencies (see also below). For creating releases, see [Creating Releases].
+dependencies (see also below). For creating releases, see [[Creating Releases]].
 
 ## File structure
 The source file structure adheres to the Maven standard directory layout (as a subset thereof). Before adding new root folders, consider using a folder name proposed by this standard. Of particular importance are:
