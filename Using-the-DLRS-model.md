@@ -2,7 +2,7 @@
 
 How to use the DLRS (also known as *Delirious*).
 
-![](https://github.com/arvestad/jprime/tree/master/jprime/figures/DLRS_3.png)
+![](https://raw.githubusercontent.com/arvestad/jprime/master/jprime/figures/DLRS_3.png)
 
 ## INTRODUCTION
 
