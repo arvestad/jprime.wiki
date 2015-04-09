@@ -1,7 +1,7 @@
 # A tutorial for using DLRS
 
 How to use the DLRS (also known as *Delirious*).
-
+![](http://jprime.googlecode.com/files/DLRS_3.png)
 [http://jprime.googlecode.com/files/DLRS_3.png]
 
 ## INTRODUCTION
