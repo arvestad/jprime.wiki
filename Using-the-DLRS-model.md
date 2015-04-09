@@ -1,12 +1,10 @@
-# A tutorial for using DLRS
-
-How to use the DLRS (also known as *Delirious*).
+A tutorial for using DLRS (also known as *Delirious*).
 
 ![](https://raw.githubusercontent.com/arvestad/jprime/master/jprime/figures/DLRS_3.png)
 
 ## INTRODUCTION
 
-*DLRS [=the model]* (previously known as GSR and GSRf) is a phylogenetic model for the evolution of a guest tree (_gene family_) inside a host tree (_species tree_). It models duplication and loss events, and sequence evolution with a relaxed molecular clock.
+**DLRS [=the model]** (previously known as GSR and GSRf) is a phylogenetic model for the evolution of a guest tree (_gene family_) inside a host tree (_species tree_). It models duplication and loss events, and sequence evolution with a relaxed molecular clock.
 
 The evolution of the guest tree _G_ over the host tree _S_ can be envisioned as occurring in separate phases:
 
@@ -16,19 +14,22 @@ The evolution of the guest tree _G_ over the host tree _S_ can be envisioned as 
 
 Hence the name DLRS = duplications, losses, rates & sequence evolution.
 
-*JPrIME-DLRS [=the software application]*, colloquially known as *Delirious*, is the Java application corresponding to the DLRS model, and is used for inferring an unknown guest tree in light of a known and dated host tree and known sequence data for the leaves. The method relies on Bayesian inference using an MCMC framework. Thus, it will yield a posterior distribution of guest tree topologies and remaining parameters.
+**JPrIME-DLRS [=the software application]**, colloquially known as *Delirious*, is the Java application corresponding to the DLRS model, and is used for inferring an unknown guest tree in light of a known and dated host tree and known sequence data for the leaves. The method relies on Bayesian inference using an MCMC framework. Thus, it will yield a posterior distribution of guest tree topologies and remaining parameters.
 
-*Input:*
+**Input:**
   * a file with a dated host tree.
   * a file with a multiple sequence alignment (MSA) of guest tree leaf sequences.
   * a file with a simple map relating the guest tree leaves to host tree leaves.
 
-*Output:*
+**Output:**
   * a file with samples drawn from the posterior distribution.
   * a supplementary info file with settings, proposal acceptance ratios, etc.
 
 
-*Below, you will find information on the input and output of the application, while explanations of vital program options and some sample files can be found at the end of the document. If you want to get started quickly, we suggest that you download and try [DLRS#EXAMPLES Example 1], and have a look at it while reading through the other parts of the guide.*
+*Below, you will find information on the input and output of the
+ application, while explanations of vital program options and some
+ sample files can be found at the end of the document. If you want to
+ get started quickly, we suggest that you download and try Example 1 (below), and have a look at it while reading through the other parts of the guide.*
 
 ----
 
@@ -43,7 +44,7 @@ DLRS is not distributed as a binary, but is included in the JPrIME JAR file, whi
 
 DLRS has been published! If you use it, please cite:
 
-_Sjöstrand, J, Sennblad, B, Arvestad, L, Lagergren, J (2012) [DLRS: Gene tree evolution in light of a species tree](http://bioinformatics.oxfordjournals.org/content/early/2012/09/14/bioinformatics.bts548 here). Bioinformatics. 28(22):2994-2995._
+* Sjöstrand, J, Sennblad, B, Arvestad, L, Lagergren, J (2012) [*DLRS: Gene tree evolution in light of a species tree*](http://bioinformatics.oxfordjournals.org/content/early/2012/09/14/bioinformatics.bts548 here). Bioinformatics. 28(22):2994-2995.
 
 ----
 
@@ -51,7 +52,7 @@ _Sjöstrand, J, Sennblad, B, Arvestad, L, Lagergren, J (2012) [DLRS: Gene tree e
 ## WORKFLOW
 A typical workflow may look like this. More details are found below.
 
-[https://raw.githubusercontent.com/arvestad/jprime/tree/master/jprime/figures/DLRS_workflow.png]
+![](https://raw.githubusercontent.com/arvestad/jprime/tree/master/jprime/figures/DLRS_workflow.png)
 
 
 ----
@@ -71,7 +72,7 @@ Alternatively, one can specify absolute times using special formatting:
 The host tree must be clock-like (ultrametric), with time 0 at the leaves and time >0 at the root, and a "stem" with timespan >0 (in the above example this was set to 41.0). The scale of the dates can be any unit: *they will be rescaled internally prior to running so that the root time is 1.0, and the output will refer to this scaling*, and not the original values. The scale factor is included in the info output file. The algorithm will use a discretization of the host tree. The default settings may be changed according to the options shown below.
 
 
-[https://raw.githubusercontent.com/arvestad/jprime/tree/master/jprime/figures/Delirious_discretization_2.png]
+![](https://raw.githubusercontent.com/arvestad/jprime/tree/master/jprime/figures/Delirious_discretization_2.png)
 
 
 A good resource for divergence times is [[http://www.timetree.org]]. If you cannot find references to reliable divergence times, you will need to date the tree yourself. Typically, this is achieved by obtaining a set of "core" gene families believed to be congruent with the species tree (monocopy syntenic orthologs, housekeeping genes, etc.). These can then be aligned, and divergence times be acquired with a suitable application using a concatenated multiple locus sequence alignment (MLSA), i.e., a _supergene_.
@@ -230,7 +231,7 @@ You may need to increase the default heap size allocated by Java. The memory req
 ```
 java -Xms512m -Xmx1024m -jar jprime-X.Y.Z.jar Delirious [options] <host tree> <msa> <leaf map>
 ```
-Note that these options refer to Java's VM itself, and are not options of Delirious. Tuning other aspects of a Java VM is a non-trivial area and is probably not necessary. Should you still wish to do so, please have a look at these documents: [Oracle Java HotSpot VM FAQ]http://www.oracle.com/technetwork/java/hotspotfaq-138619.html) and [ Oracle Java HotSpot VM Options](http://www.oracle.com/technetwork/java/javase/tech/vmoptions-jsp-140102.html).
+Note that these options refer to Java's VM itself, and are not options of Delirious. Tuning other aspects of a Java VM is a non-trivial area and is probably not necessary. Should you still wish to do so, please have a look at these documents: [Oracle Java HotSpot VM FAQ](http://www.oracle.com/technetwork/java/hotspotfaq-138619.html) and [Oracle Java HotSpot VM Options](http://www.oracle.com/technetwork/java/javase/tech/vmoptions-jsp-140102.html).
 
 ### Pilot runs
 Before performing your real runs, you should make pilot runs to assess the MCMC mixing and change tuning parameters accordingly. The length of a pilot run needs typically not be as long as a final run. Try striving for parameter acceptance ratios of 0.2 - 0.5 (preferably in the lower region). Even so, around 0.1 - 0.7 might do the trick on smaller trees. For the topology, the acceptance ratios will typically be much lower, and cannot really be tuned. The acceptance ratios can be inspected in the info file. For larger trees, consider increasing the weight for how often tree moves are carried out. See the example and option sections below for more information on how to set the tuning parameters.
@@ -261,7 +262,7 @@ Several MCMC-tailored analysis softwares exist, among them:
 
 The following shows a trace in VMCMC of the unnormalized posterior density of a short MCMC chain, along with a potential choice of burn-in period length.
 
-[https://raw.githubusercontent.com/arvestad/jprime/tree/master/jprime/figures/DLRS_convergence.png]
+![](https://raw.githubusercontent.com/arvestad/jprime/tree/master/jprime/figures/DLRS_convergence.png)
 
 ### "Hello world!" parameter analysis 
 
@@ -283,20 +284,21 @@ This will quickly identify the maximum probability tree among the 5,000 samples.
 ### Common tasks 
 In general, we have the following recommendations for some common analyses:
 
-*Guest tree point estimate:* If you need a point estimate, pick the maximum probability tree. Unless coinciding with
- this tree, another candidate is the tree with the highest unnormalized posterior density, but this is often "noisie
-r" and may just be a reasonably good tree with haphazard well-tuning of branch lengths, etc. Of course, one may find
+**Guest tree point estimate:** If you need a point estimate, pick the maximum probability tree. Unless coinciding with
+ this tree, another candidate is the tree with the highest
+ unnormalized posterior density, but this is often "noisier"
+ and may just be a reasonably good tree with haphazard well-tuning of branch lengths, etc. Of course, one may find
  scenarios where the actual MAP tree is from a "narrow region" and is not the same as the maximum probability tree.
 An entirely different approach may be to obtain a consensus tree of some sort, preferably weighted by the abundance
 of the different input trees (i.e. the samples).
 
-*Guest tree variance:*There are a number of potential variants here. One can, e.g., look at posterior clade probabil
+**Guest tree variance:**There are a number of potential variants here. One can, e.g., look at posterior clade probabil
 ities, or treat the topology as a discrete variable and just look at its distribution or Shannon entropy. A differen
 t approach is to compute a tree distance metric such as Robinson-Foulds, which can be visualized with, for instance, multidimensional scaling (MDS) techniques.
 
-*Continuous parameter point estimate:* We recommend obtaining a smoothed _maximum a posteriori_ (MAP) estimate. The reason for this is that the distribution is often highly skewed by being bounded at (and close to) zero. It may be advisable to perform some sort of boundary correction such as mirroring when smoothing to actually find MAP values at zero, since the sampling is sparser there. The mean or median is an alternative, if the distribution is not too skewed and pronounced at zero. In this case, consider doing some outlier filtering, such as removing values based on the interquartile range (IQR). Note that the event rates are typically highly correlated with each other and with the guest tree topology. It may therefore be reasonable to estimate them jointly.
+**Continuous parameter point estimate:** We recommend obtaining a smoothed _maximum a posteriori_ (MAP) estimate. The reason for this is that the distribution is often highly skewed by being bounded at (and close to) zero. It may be advisable to perform some sort of boundary correction such as mirroring when smoothing to actually find MAP values at zero, since the sampling is sparser there. The mean or median is an alternative, if the distribution is not too skewed and pronounced at zero. In this case, consider doing some outlier filtering, such as removing values based on the interquartile range (IQR). Note that the event rates are typically highly correlated with each other and with the guest tree topology. It may therefore be reasonable to estimate them jointly.
 
-*Continuous parameter variance:* This is straightforward. Typically, the variance, standard deviation or coefficient of variation suffices. However, consider doing some outlier filtering first, as above.
+**Continuous parameter variance:** This is straightforward. Typically, the variance, standard deviation or coefficient of variation suffices. However, consider doing some outlier filtering first, as above.
 
 ----
 
@@ -308,20 +310,20 @@ java -jar jprime-X.Y.Z.jar Delirious -h
 ```
 to get a more up-to-date description of all available options.
 
-*General options*
+### General options
   * `-o <string>  `  Output file for MCMC chain. The auxiliary info file will be appended with .info.
   * `-i <int>  `  Number of iterations, e.g. 1000000.
   * `-t <int>  ` Governs how often samples are taken, e.g. 200.
   * `-lout  ` To include a Newick tree with branch lengths among the samples and not only the plain Newick tree.
 
-*Substitution model*
+### Substitution model
 
 Delirious can work with DNA, peptide and codon MSAs. As of yet, working with several independent loci is not supported.
   * `-sm <string>  ` The substitution model. Some common empirical models are included. However, you may also provide your own time-reversible model by inputting its stationary frequencies and its exchangeability matrix (not the transition matrix).
   * `-srcats <int>  ` Number of discrete site rate categories for modeling gamma site rate heterogeneity. The default is 1 category. Note: Running time may in many cases grow linearly with the number of categories. Invariant sites are not modeled.
   * `-erpd <string>  ` Probability distribution used for modeling iid rates of relaxed molecular clock. The default is the gamma distribution.
 
-*Initial values and leaving parameters out*
+### Initial values and leaving parameters out
 
   * `-g <string>  ` Initial guest tree. You can choose to create a random tree, a NJ tree based on sequence identity, or inputting your own tree, possibly with branch lengths. Recently, support for inferring a more sophisticated NJ tree was added with option `-fp`. Note: The guest tree must be rooted and bifurcating.
   * `-gfix  ` Fix the guest tree.
@@ -332,7 +334,7 @@ Delirious can work with DNA, peptide and codon MSAs. As of yet, working with sev
   * `-erpdcv  <float>  ` Relaxed molecular clock coefficient of variation. Fix as above.
   * `-srshape <float>  ` Gamma site rate shape parameter. Fix as above.
 
-*Tuning parameters*
+#### Tuning parameters
 
 In order to get good mixing, it might be necessary to tweak the tuning parameters. These come in several flavours, o
 f which the most important ones are for 1) setting the audacity of the proposed new states, and 2) setting how often
@@ -340,7 +342,7 @@ f which the most important ones are for 1) setting the audacity of the proposed 
   * `-tng<param> <[float,float]>  ` General pattern for tuning parameters of floating point state parameters. The specified values controls the proposal distribution's CV for the first and last iterations respectively. Try striving for acceptance ratios of around 0.2-0.5. To see whether this is the case, inspect the info files of pilot runs. If acceptance ratio too low, decrease the CV from its default, if too high, increase the CV.
   * `-tngw<param> <[float,float]>  ` General pattern for setting the weights for how often parameters are perturbed with respect to each other.
 
-*Discretization*
+### Discretization 
 
 Should the default discretization settings not be satisfactory, you can change them. A denser discretization means higher precision but also higher running time. See the figure above for a more detailed description.
   * `-dts <float>  ` Approximate timestep between discretization points. Remember that this refers to the rescaled species tree where the root-to-leaf time is 1.
