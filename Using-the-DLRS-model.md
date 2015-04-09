@@ -75,12 +75,18 @@ The host tree must be clock-like (ultrametric), with time 0 at the leaves and ti
 
 
 A good resource for divergence times is [[http://www.timetree.org]]. If you cannot find references to reliable divergence times, you will need to date the tree yourself. Typically, this is achieved by obtaining a set of "core" gene families believed to be congruent with the species tree (monocopy syntenic orthologs, housekeeping genes, etc.). These can then be aligned, and divergence times be acquired with a suitable application using a concatenated multiple locus sequence alignment (MLSA), i.e., a _supergene_.
-Some programs may allow the different loci to not be concatenated and to treat the partitions with separate model parameters. For dating, consider e.g. [http://beast.bio.ed.ac.uk BEAST], [http://www.biomedcentral.com/1471-2148/8/77 MAP-DP], [http://www.phylobayes.org PhyloBayes] or [http://loco.biosci.arizona.edu/r8s r8s].
+Some programs may allow the different loci to not be concatenated and
+to treat the partitions with separate model parameters. For dating,
+consider e.g. [BEAST](http://beast.bio.ed.ac.uk),
+[MAP-DP](http://www.biomedcentral.com/1471-2148/8/77),
+[Phylobayes](http://www.phylobayes.org),
+[r8s](http://loco.biosci.arizona.edu/r8s), or 
+[MrBayes](http://mrbayes.sourceforge.net) (release 3.2 or later).
 
 
 ### Multiple sequence alignment and substitution model
 The multiple sequence alignment (MSA) can be computed with any suitable program (MAFFT, MUSCLE, CLUSTAL, etc.), but should be provided on the FASTA format, e.g. for the example above:
-{{{
+```
 >Canis_lupus_1
 LVCRFITVIFDLYDDFNNFLDILKAYKGMFSNDYCYNMLLQRRGVRFAIPGNSQHLVNWLKLIGARVEPAASSVFHASTSWDQRKTSIGKGHGIYYEYGNVLSDAMAVQCEILGGHADLTYQKDGIGNRVLITVVRYMDRYAADNLRSWQVEALDGGQLTDMCAVICGYEDEGTCRKALPNLDRKATGEDLFKVKSSRRFTTNVMSFFHQTSERTETTIVEVPDLNCVCPDITVGLLQTPSMEIWAPTRIPGSIMKGEASSNSKDMSVWDGIIATTQLVGDNNCYFLEARKALPNPSAFP
 >Cavia_porcellus_1
@@ -105,14 +111,13 @@ VLCRFITAIFALFEDFNRFLDILRAYKGMFSNCYCYNMVLTRQGIRFRIRGNSDHLVGWLKTIGGRVEPTASSVFQANTS
 TLCRFISVIFALYADFNRFLEILKVYVGMISNDYCYNMLLTRQVLRFGIPGNSQHLVNWLKTIGTRVEPGASSVFEADTSWDERKTSIGKDHGVYYEYGNTVSVAMSVQCDILGDHADLTYQKDGIGNRVSTNDLRYMDRYAVDQLRSWQVGMFDGGNYTEMNSVVCGYFDGYTCRVALPNMNRAASGEDVFRAKASRFFTANVMSFFHQTSERTETIGVEVPDLNCACSGTLTGLLQTPSMEVWARTNISSAIMKGQSGSNISDMSVGVTIVATLQLTADANCYFLETRVLLVNRSAFP
 >Oryctolagus_cuniculus_2
 DVCRFITVIFALYDDFNRFLNIERAYKGMFSNCYCYNMLLTRQGVRFGIPGNSQHLVGWLKTIGVRVDAVAVSAFEANTSWDQRKTSIGKDHGIYYEYANTVSVTMAVQCDILGDHADLTYQRDGIGNLVSITVVSYMDRYKVDRLRSWQVQIFDGGQLSDMCAVVCGYNDEDKCRKILPNVDRKASGENMFKVKRLRRFTANVMSFFHQTSERTETVRVEMPDLNCVCPGATAGLLQTPSMEVWAAQKISSAIMKGETARNTSDMSVGVSIVATLQLSGDANCYFIETRKVLPNPSSFP
-}}}
-Consider clearing ambiguous positions from the alignment before feeding it into Delirious to improve performance. There are many such applications, e.g., [http://trimal.cgenomics.org trimAl], [http://sourceforge.net/projects/probmask/ ZORRO], [http://molevol.cmima.csic.es/castresana/Gblocks.html Gblocks], [http://guidance.tau.ac.il GUIDANCE] and [http://zfmk.de/web/Forschung/Tagungen/2012/201202_GfBS/Workshops/ALISCORE/index.de.html  ALISCORE].
+```
 
-Delirious does not infer substitution model parameters during a run. You may choose from some common built-in models (JTT, JC, etc.), or you may provide your own time-reversible model through a program option. There are programs that help you determining a suitable model, e.g., [http://darwin.uvigo.es/software/prottest.html PROTTEST] and [http://darwin.uvigo.es/software/jmodeltest.html jMODELTEST]. The latter will report estimated substitution model parameters that can be input with option `-sm USERDEFINED='DNA;[pi1,...,pik];[r1,...,rj]'`.
+Delirious does not infer substitution model parameters during a run. You may choose from some common built-in models (JTT, JC, etc.), or you may provide your own time-reversible model through a program option. There are programs that help you determining a suitable model, e.g., [PROTTEST](http://darwin.uvigo.es/software/prottest.html) and [jMODELTEST](http://darwin.uvigo.es/software/jmodeltest.html). The latter will report estimated substitution model parameters that can be input with option `-sm USERDEFINED='DNA;[pi1,...,pik];[r1,...,rj]'`.
 
 ### Mapping
 The guest-to-host leaf map is a straightforward tab-delimited file, e.g., for the example above:
-{{{
+```
 Oryctolagus_cuniculus_1 Oryctolagus_cuniculus
 Cavia_porcellus_1       Cavia_porcellus
 Cavia_porcellus_2       Cavia_porcellus
@@ -125,15 +130,15 @@ Felis_catus_1   Felis_catus
 Felis_catus_2   Felis_catus
 Canis_lupus_1   Canis_lupus
 Monodelphis_domestica_1 Monodelphis_domestica
-}}}
+```
 Please note that the names are case-sensitive and must match those in the host and sequence files, and also that only the actual ID of the guest sequence should be used. This is of particular importance in pipe-separated headers, meaning that for an NCBI-style FASTA header like
-{{{
+```
 >gi|gi-number|gb|accession
-}}}
+```
 only `accession` should appear in the mapping file, while for a header like
-{{{
+```
 >custom|moreinfo|evenmoreinfo
-}}}
+```
 only the initial part `custom` will be interpreted as the ID.
 
 ----
@@ -143,11 +148,11 @@ only the initial part `custom` will be interpreted as the ID.
 Output is typically directed to a file with the following option: `-o myoutput.mcmc`. If not specified, output will
 be written to stdout. If the file option is used, two files will be produced:
 
-  # {{{myoutput.mcmc}}}, containing tab-delimited samples drawn from the posterior distribution.
-  # {{{myoutput.mcmc.info}}}, containing general pre- and post-run information.
+1. ```myoutput.mcmc```, containing tab-delimited samples drawn from the posterior distribution.
+2. ```myoutput.mcmc.info```, containing general pre- and post-run information.
 
 The file with the samples will look something like:
-{{{
+```
 Iteration       UnnormalizedPosteriorDensity       SubstitutionModelDensity     DLRModelDensity     DuplicationRate
 LossRate        EdgeRateMean    EdgeRateCV      GuestTree
 0       -3552.679327202671      -3499.5465333279344     -53.13279387473693      1.2695758513931887      1.2695758513
@@ -159,13 +164,13 @@ lus_2)),Oryctolagus_cuniculus_1);
 300     -3374.107762944613      -3353.653784061512      -20.453978883101296     0.6946280180733413      1.7153266079409586      0.2597670645491367      0.5326983810097781      (((((Canis_lupus_1,(Felis_catus_1,Felis_catus_2)),Equus_caballus_1),Monodelphis_domestica_1),((Cavia_porcellus_3,Oryctolagus_cuniculus_2),Mus_musculus_2)),((Cavia_porcellus_1,Mus_musculus_1),(Cavia_porcellus_2,Oryctolagus_cuniculus_1)));
 400     -3364.1989247177135     -3347.7627052940393     -16.436219423674128     0.20484065463728496     1.2600320636943336      0.2780947853756359      0.6196617091721438      (((((Canis_lupus_1,(Felis_catus_1,Felis_catus_2)),Equus_caballus_1),Monodelphis_domestica_1),((Cavia_porcellus_3,Mus_musculus_2),Oryctolagus_cuniculus_2)),((Cavia_porcellus_1,Mus_musculus_1),(Cavia_porcellus_2,Oryctolagus_cuniculus_1)));
 ...
-}}}
+```
 
 The `PosteriorDensity` column refers to the unnormalized posterior density in log-format, and corresponds to the products of the likelihood of sub-models and priors. The duplication rate and other model parameters refer to the rescaled version of the host tree. The guest tree topology is output as a sorted Newick string without branch lengths. To include a tree with branch lengths, one may specify option `-lout`.
 
 
 The info file will look something like:
-{{{
+```
 # =========================================================================
 # ||                             PRE-RUN INFO                            ||
 # =========================================================================
@@ -206,7 +211,7 @@ The info file will look something like:
 #                       1 used proposers        2248 / 6940 = 0.3239193083573487
 #                       2 used proposers        321 / 2043 = 0.15712187958883994
 #                       3 used proposers        104 / 1017 = 0.10226155358898721
-}}}
+```
 
 Notably, at the end of the info file, you can find statistics for acceptance ratios which may be needed for tuning to obtain proper mixing of the MCMC chain (see below).
 
@@ -217,14 +222,14 @@ Notably, at the end of the info file, you can find statistics for acceptance rat
 
 ### Starting the application
 Delirious is started as a command-line Java application. It is possible that future versions will come with a graphical user interface, a command-line based environment for managing options, or similarly. However, at the moment, you would start Delirious by running e.g.:
-{{{
+```
 java -jar jprime-X.Y.Z.jar Delirious [options] <host tree> <msa> <leaf map>
-}}}
+```
 where the JAR file of course refer to your current setup. See also the section on options below.
 You may need to increase the default heap size allocated by Java. The memory requirements will primarily depend on the size of your gene family, MSA length and substitution model. We recommend using Oracle's Java HotSpot virtual machine (VM), in which case a recommended heap size of 512 MB and a maximum heap size of 1024 MB would be specified with:
-{{{
+```
 java -Xms512m -Xmx1024m -jar jprime-X.Y.Z.jar Delirious [options] <host tree> <msa> <leaf map>
-}}}
+```
 Note that these options refer to Java's VM itself, and are not options of Delirious. Tuning other aspects of a Java VM is a non-trivial area and is probably not necessary. Should you still wish to do so, please have a look at these documents: [http://www.oracle.com/technetwork/java/hotspotfaq-138619.html Oracle Java HotSpot VM FAQ] and [http://www.oracle.com/technetwork/java/javase/tech/vmoptions-jsp-140102.html Oracle Java HotSpot VM Options].
 
 ### Pilot runs
@@ -249,29 +254,29 @@ and parameter estimates for parallel chains.
 ### Convergence diagnostics and analysis tools 
 
 Several MCMC-tailored analysis softwares exist, among them:
-  * The [http://cran.r-project.org CRAN R] package [http://cran.r-project.org/web/packages/coda/index.html CODA].
-  * [VMCMC VMCMC]. Includes many of CODA's diagnostics, but is easier to use.
-  * [http://tree.bio.ed.ac.uk/software/tracer/ Tracer].
-  * [http://ceb.csit.fsu.edu/awty/ AWTY]. Particularly tailored for inspecting clade convergence diagnostics.
+  * The [CRAN R](http://cran.r-project.org) package [CODA](http://cran.r-project.org/web/packages/coda/index.html).
+  * [VMCMC](https://bitbucket.org/rhali/visualmcmc). Includes many of CODA's diagnostics, but is easier to use.
+  * [Tracer](http://tree.bio.ed.ac.uk/software/tracer/).
+  * [AWTY](http://ceb.csit.fsu.edu/awty/). Particularly tailored for inspecting clade convergence diagnostics.
 
-The following shows a trace in [VMCMC VMCMC] of the unnormalized posterior density of a short MCMC chain, along with a potential choice of burn-in period length.
+The following shows a trace in VMCMC of the unnormalized posterior density of a short MCMC chain, along with a potential choice of burn-in period length.
 
 [http://jprime.googlecode.com/files/DLRS_convergence.png]
 
 ### "Hello world!" parameter analysis 
 
 Generally, CRAN R is suitable for many types of analyses. For instance, you could read and plot the duplication rate in R thus:
-{{{
+```
 > burnInLim <- 250000;
 > chain <- read.table('myoutput.mcmc', header=TRUE);
 > chain <- chain[chain$Iteration > burnInLim, ];
 > hist(chain$DuplicationRate, 40);
-}}}
+```
 
 To get a quick glimpse of the tree space, you could even use a shell such as bash (assuming the tree is in column 9 and we only look at the last 5,000 samples):
-{{{
+```
 $ cut -f9 myoutput.mcmc | tail -5000 | sort | uniq -c | sort -n
-}}}
+```
 This will quickly identify the maximum probability tree among the 5,000 samples.
 
 
@@ -296,11 +301,11 @@ t approach is to compute a tree distance metric such as Robinson-Foulds, which c
 ----
 
 
-## OPTIONS ==
+## OPTIONS
 Delirious comes with a large number of user options; please don't feel overwhelmed! Some of the more commonly used ones are detailed below. You can always type
-{{{
+```
 java -jar jprime-X.Y.Z.jar Delirious -h
-}}}
+```
 to get a more up-to-date description of all available options.
 
 *General options*
@@ -346,7 +351,7 @@ Should the default discretization settings not be satisfactory, you can change t
 
 ----
 
-## EXAMPLES ==
+## EXAMPLES
 ### 1: Synthetic gene family 
 A synthetic mammal protein family (the same as used in the tutorial above).
 
@@ -356,10 +361,10 @@ A synthetic mammal protein family (the same as used in the tutorial above).
 
 Fancying 1,000,000 iterations, sampling every 200th iteration, and using the JTT substitution model, we may get some
 thing like:
-{{{
+```
 java -Xms128m -Xmx256m -jar jprime-X.Y.Z.jar Delirious -o dlrs_example_1.mcmc -i 1000000 -t 200 -sm JTT dlrs_example
 _1.stree dlrs_example_1.fa dlrs_example_1.map
-}}}
+```
 
 ### 2: Yeast orthologs 
 
@@ -371,9 +376,9 @@ Family no. 1,975 from the [http://wolfe.gen.tcd.ie/ygob/ Yeast Gene Order Browse
   * [http://jprime.googlecode.com/files/dlrs_example_2.gtree dlrs_example_2.gtree] (guest tree)
 
 If we hypothesize that we have only orthologs, save for a predicted WGD, and we wish to fix this tree and output branch lengths with the samples, we might execute:
-{{{
+```
 java -Xms128m -Xmx256m -jar jprime-X.Y.Z.jar Delirious -o dlrs_example_2.mcmc -i 100000 -t 100 -sm JTT -g dlrs_example_2.gtree -gfix -lout dlrs_example_2.stree dlrs_example_2.fa dlrs_example_2.map
-}}}
+```
 
 
 ### 3: ABCA subfamily 
@@ -384,9 +389,9 @@ The ABCA subfamily for some vertebrates. 12 gene members in human.
   * [http://jprime.googlecode.com/files/dlrs_example_3.map dlrs_example_3.map] (guest-to-host leaf map)
 
 On this larger family, we might want to model site rate heterogeneity, achieve some more reasonable acceptance rates by changing the tuning parameters based on pilot runs, and increase the how often the guest tree topology and the branch lengths are perturbed:
-{{{
+```
 java -Xms768m -Xmx1536m -jar jprime-X.Y.Z.jar Delirious -i 1000000 -t 200 -o dlrs_example_3.mcmc -lout -sm JTT -srcats 4 -tngdup [0.3,0.3] -tngloss [0.3,0.3] -tngerm [0.1,0.1] -tngercv [0.1,0.1] -tngl [0.4,0.4] -tngsrshape [0.07,0.07] -tngwg [3.0,3.0] -tngwl [15.0,15.0] dlrs_example_3.stree dlrs_example_3.fa dlrs_example_3.map
-}}}
+```
 
 Note: This will be a long and time-consuming MCMC chain.
 
@@ -410,18 +415,18 @@ A3) Make sure that the guest-to-host mapping file refers precisely to the sequen
 *Q4) I get an error about "Division with zero" when I try to start Delirious. What's wrong?*
 
 A4) This means that the initial state is so poor that its probability gets rounded to zero. You might want to check these things:
-  # Do you have a reasonable time for the stem edge? We recommend somewhere between 20%-100% of the root-to-leaf time. Check that this isn't set orders of magnitude smaller.
-  # Is there a user-defined initial guest tree that includes branch lengths? If so, do they agree with the substitution model? If not, try removing the lengths to start with simple default values.
-  # Perhaps the initial values for the duplication or loss rate are inappropriate. Try setting some user-defined initial values.
-  # Perhaps the initial guest tree is too unrealistic. Try estimating a better topology, either by option -g NJ or option -fp. Perhaps try to infer a tree with branch lengths using some external method, such as MEGA.
+  1. Do you have a reasonable time for the stem edge? We recommend somewhere between 20%-100% of the root-to-leaf time. Check that this isn't set orders of magnitude smaller.
+  2. Is there a user-defined initial guest tree that includes branch lengths? If so, do they agree with the substitution model? If not, try removing the lengths to start with simple default values.
+  3. Perhaps the initial values for the duplication or loss rate are inappropriate. Try setting some user-defined initial values.
+  4. Perhaps the initial guest tree is too unrealistic. Try estimating a better topology, either by option -g NJ or option -fp. Perhaps try to infer a tree with branch lengths using some external method, such as MEGA.
 
 *Q5) Can I easily get a hold of divergence times for the host tree?*
 
-A5) That depends. Reasonable estimates can often be obtained from the excellent initiative [http://www.timetree.org]. If these are missing or seem unreasonable due to a large variance, you will have to date a tree yourself using one of the methods mentioned in the instructions above, preferably using a clock relaxation technique similar to what you use in Delirious, e.g., _iid_ gamma edge rates.
+A5) That depends. Reasonable estimates can often be obtained from the excellent initiative http://www.timetree.org. If these are missing or seem unreasonable due to a large variance, you will have to date a tree yourself using one of the methods mentioned in the instructions above, preferably using a clock relaxation technique similar to what you use in Delirious, e.g., _iid_ gamma edge rates.
 
 *Q6) Does Delirious support GTR?*
 
-A6) No, not at this point. Only empirical and fixed-parameter substitution models are included. You may, however, make an _a priori_ estimate of such parameters using e.g. [http://darwin.uvigo.es/software/jmodeltest.html jMODELTEST], and then feeding them into Delirious.
+A6) No, not at this point. Only empirical and fixed-parameter substitution models are included. You may, however, make an _a priori_ estimate of such parameters using e.g. [jMODELTEST](http://darwin.uvigo.es/software/jmodeltest.html), and then feeding them into Delirious.
 
 *Q7) Does Delirious support separate partitions of MSA data corresponding to multiple loci (having separate substitution models / parameters)?*
 
