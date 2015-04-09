@@ -37,8 +37,6 @@ Hence the name DLRS = duplications, losses, rates & sequence evolution.
 DLRS is not distributed as a binary, but is included in the JPrIME JAR file, which can be obtained from the [http://code.google.com/p/jprime/downloads downloads page].
 
 ----
-----
-----
 
 
 ## REFERENCES
@@ -57,28 +55,26 @@ A typical workflow may look like this. More details are found below.
 
 
 ----
-----
-----
 
 
 ## INPUT
 
 ### Host tree 
 Obtain a dated, rooted, bifurcating species tree in Newick format. The divergence times may be specified as branch lengths, e.g.:
-{{{
+```
 (((Oryctolagus_cuniculus:89.9, (Cavia_porcellus:78.3,Mus_musculus:78.3):11.6):11.8, (Equus_caballus:80.8, (Felis_catus:55.7, Canis_lupus:55.7):25.1):20.9):62.2, Monodelphis_domestica:163.9):41.0;
-}}}
+```
 Alternatively, one can specify absolute times using special formatting:
-{{{
+```
 (((Oryctolagus_cuniculus[&&PRIME NT=0], (Cavia_porcellus[&&PRIME NT=0], Mus_musculus[&&PRIME NT=0])[&&PRIME NT=78.3])[&&PRIME NT=89.9], (Equus_caballus[&&PRIME NT=0], (Felis_catus[&&PRIME NT=0], Canis_lupus[&&PRIME NT=0])[&&PRIME NT=55.7])[&&PRIME NT=80.8])[&&PRIME NT=101.7], Monodelphis_domestica[&&PRIME NT=0])[&&PRIME NT=163.9][&&PRIME TT=41.0 NAME=Mammalia];
-}}}
+```
 The host tree must be clock-like (ultrametric), with time 0 at the leaves and time >0 at the root, and a "stem" with timespan >0 (in the above example this was set to 41.0). The scale of the dates can be any unit: *they will be rescaled internally prior to running so that the root time is 1.0, and the output will refer to this scaling*, and not the original values. The scale factor is included in the info output file. The algorithm will use a discretization of the host tree. The default settings may be changed according to the options shown below.
 
 
 [http://jprime.googlecode.com/files/Delirious_discretization_2.png]
 
 
-A good resource for divergence times is [http://www.timetree.org]. If you cannot find references to reliable divergence times, you will need to date the tree yourself. Typically, this is achieved by obtaining a set of "core" gene families believed to be congruent with the species tree (monocopy syntenic orthologs, housekeeping genes, etc.). These can then be aligned, and divergence times be acquired with a suitable application using a concatenated multiple locus sequence alignment (MLSA), i.e., a _supergene_.
+A good resource for divergence times is [[http://www.timetree.org]]. If you cannot find references to reliable divergence times, you will need to date the tree yourself. Typically, this is achieved by obtaining a set of "core" gene families believed to be congruent with the species tree (monocopy syntenic orthologs, housekeeping genes, etc.). These can then be aligned, and divergence times be acquired with a suitable application using a concatenated multiple locus sequence alignment (MLSA), i.e., a _supergene_.
 Some programs may allow the different loci to not be concatenated and to treat the partitions with separate model parameters. For dating, consider e.g. [http://beast.bio.ed.ac.uk BEAST], [http://www.biomedcentral.com/1471-2148/8/77 MAP-DP], [http://www.phylobayes.org PhyloBayes] or [http://loco.biosci.arizona.edu/r8s r8s].
 
 
