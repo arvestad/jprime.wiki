@@ -43,9 +43,9 @@ DLRS is not distributed as a binary, but is included in the JPrIME JAR file, whi
 
 ## REFERENCES
 
-DLRS has been published [http://bioinformatics.oxfordjournals.org/content/early/2012/09/14/bioinformatics.bts548 here]. If you use it, please cite:
+DLRS has been published! If you use it, please cite:
 
-_Sjöstrand, J, Sennblad, B, Arvestad, L, Lagergren, J (2012) DLRS: Gene tree evolution in light of a species tree. Bioinformatics. 28(22):2994-2995._
+_Sjöstrand, J, Sennblad, B, Arvestad, L, Lagergren, J (2012) [[DLRS: Gene tree evolution in light of a species tree]] (http://bioinformatics.oxfordjournals.org/content/early/2012/09/14/bioinformatics.bts548 here). Bioinformatics. 28(22):2994-2995._
 
 ----
 
