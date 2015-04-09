@@ -3,4 +3,4 @@ JPrIME is a Java library with tools for phylogenetics. It is a complement to the
 PrIME and JPrIME have an emphasis on probabilistic phylogenetic models that typically employ a Markov-chain Monte Carlo (MCMC) framework.
 
 # Contents
-* [Using the DLRS model]
+* [[Using the DLRS model]]
