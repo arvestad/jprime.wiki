@@ -1,31 +1,17 @@
 Tutorial for DLRS and Delerious.
 
-=DLRS and Delirious =
+# DLRS and Delirious
 
 [http://jprime.googlecode.com/files/DLRS_3.png]
 
-== CONTENTS ==
-  # [DLRS#INTRODUCTION Introduction]
-  # [DLRS#DOWNLOAD Download]
-  # [DLRS#REFERENCES References]
-  # [DLRS#WORKFLOW Workflow]
-  # [DLRS#INPUT Input]
-  # [DLRS#OUTPUT Output]
-  # [DLRS#RUNNING Running]
-  # [DLRS#ANALYSIS Analysis]
-  # [DLRS#OPTIONS Options]
-  # [DLRS#EXAMPLES Examples]
-  # [DLRS#FAQ FAQ]
-
-----
-== INTRODUCTION ==
+## INTRODUCTION
 
 *DLRS [=the model]* (previously known as GSR and GSRf) is a phylogenetic model for the evolution of a guest tree (_gene family_) inside a host tree (_species tree_). It models duplication and loss events, and sequence evolution with a relaxed molecular clock.
 
 The evolution of the guest tree _G_ over the host tree _S_ can be envisioned as occurring in separate phases:
-  # _G_ is created by evolving down _S_ by means of duplications and loss events according to a birth-death-like process. Lineages branch deterministically at speciations.
-  # Using the clock-like times of _G_, relaxed branch lengths are obtained by multiplying each branch timespan with an _iid_ substitution rate according to a suitable distribution.
-  # Using _G_ and its branch lengths, sequence evolution occurs over the tree according to a substitution model of choice to produce guest family sequences. Possibly, site rate variation occurs according to a gamma distribution.
+  1 _G_ is created by evolving down _S_ by means of duplications and loss events according to a birth-death-like process. Lineages branch deterministically at speciations.
+  2 Using the clock-like times of _G_, relaxed branch lengths are obtained by multiplying each branch timespan with an _iid_ substitution rate according to a suitable distribution.
+  3 Using _G_ and its branch lengths, sequence evolution occurs over the tree according to a substitution model of choice to produce guest family sequences. Possibly, site rate variation occurs according to a gamma distribution.
 
 Hence the name DLRS = duplications, losses, rates & sequence evolution.
 
@@ -45,7 +31,7 @@ Hence the name DLRS = duplications, losses, rates & sequence evolution.
 
 ----
 
-== DOWNLOAD ==
+## DOWNLOAD
 
 DLRS is not distributed as a binary, but is included in the JPrIME JAR file, which can be obtained from the [http://code.google.com/p/jprime/downloads downloads page].
 
@@ -54,7 +40,7 @@ DLRS is not distributed as a binary, but is included in the JPrIME JAR file, whi
 ----
 
 
-== REFERENCES ==
+## REFERENCES
 
 DLRS has been published [http://bioinformatics.oxfordjournals.org/content/early/2012/09/14/bioinformatics.bts548 here]. If you use it, please cite:
 
@@ -63,7 +49,7 @@ _Sjöstrand, J, Sennblad, B, Arvestad, L, Lagergren, J (2012) DLRS: Gene tree ev
 ----
 
 
-== WORKFLOW ==
+## WORKFLOW
 A typical workflow may look like this. More details are found below.
 
 [http://jprime.googlecode.com/files/DLRS_workflow.png]
@@ -74,9 +60,9 @@ A typical workflow may look like this. More details are found below.
 ----
 
 
-== INPUT ==
+## INPUT
 
-=== Host tree ===
+### Host tree 
 Obtain a dated, rooted, bifurcating species tree in Newick format. The divergence times may be specified as branch lengths, e.g.:
 {{{
 (((Oryctolagus_cuniculus:89.9, (Cavia_porcellus:78.3,Mus_musculus:78.3):11.6):11.8, (Equus_caballus:80.8, (Felis_catus:55.7, Canis_lupus:55.7):25.1):20.9):62.2, Monodelphis_domestica:163.9):41.0;
@@ -95,7 +81,7 @@ A good resource for divergence times is [http://www.timetree.org]. If you cannot
 Some programs may allow the different loci to not be concatenated and to treat the partitions with separate model parameters. For dating, consider e.g. [http://beast.bio.ed.ac.uk BEAST], [http://www.biomedcentral.com/1471-2148/8/77 MAP-DP], [http://www.phylobayes.org PhyloBayes] or [http://loco.biosci.arizona.edu/r8s r8s].
 
 
-=== Multiple sequence alignment and substitution model ===
+### Multiple sequence alignment and substitution model
 The multiple sequence alignment (MSA) can be computed with any suitable program (MAFFT, MUSCLE, CLUSTAL, etc.), but should be provided on the FASTA format, e.g. for the example above:
 {{{
 >Canis_lupus_1
@@ -127,7 +113,7 @@ Consider clearing ambiguous positions from the alignment before feeding it into 
 
 Delirious does not infer substitution model parameters during a run. You may choose from some common built-in models (JTT, JC, etc.), or you may provide your own time-reversible model through a program option. There are programs that help you determining a suitable model, e.g., [http://darwin.uvigo.es/software/prottest.html PROTTEST] and [http://darwin.uvigo.es/software/jmodeltest.html jMODELTEST]. The latter will report estimated substitution model parameters that can be input with option `-sm USERDEFINED='DNA;[pi1,...,pik];[r1,...,rj]'`.
 
-=== Mapping ===
+### Mapping
 The guest-to-host leaf map is a straightforward tab-delimited file, e.g., for the example above:
 {{{
 Oryctolagus_cuniculus_1 Oryctolagus_cuniculus
@@ -156,7 +142,7 @@ only the initial part `custom` will be interpreted as the ID.
 ----
 
 
-== OUTPUT ==
+## OUTPUT
 Output is typically directed to a file with the following option: `-o myoutput.mcmc`. If not specified, output will
 be written to stdout. If the file option is used, two files will be produced:
 
@@ -230,9 +216,9 @@ Notably, at the end of the info file, you can find statistics for acceptance rat
 ----
 
 
-== RUNNING ==
+## RUNNING
 
-=== Starting the application===
+### Starting the application
 Delirious is started as a command-line Java application. It is possible that future versions will come with a graphical user interface, a command-line based environment for managing options, or similarly. However, at the moment, you would start Delirious by running e.g.:
 {{{
 java -jar jprime-X.Y.Z.jar Delirious [options] <host tree> <msa> <leaf map>
@@ -244,16 +230,16 @@ java -Xms512m -Xmx1024m -jar jprime-X.Y.Z.jar Delirious [options] <host tree> <m
 }}}
 Note that these options refer to Java's VM itself, and are not options of Delirious. Tuning other aspects of a Java VM is a non-trivial area and is probably not necessary. Should you still wish to do so, please have a look at these documents: [http://www.oracle.com/technetwork/java/hotspotfaq-138619.html Oracle Java HotSpot VM FAQ] and [http://www.oracle.com/technetwork/java/javase/tech/vmoptions-jsp-140102.html Oracle Java HotSpot VM Options].
 
-===Pilot runs===
+### Pilot runs
 Before performing your real runs, you should make pilot runs to assess the MCMC mixing and change tuning parameters accordingly. The length of a pilot run needs typically not be as long as a final run. Try striving for parameter acceptance ratios of 0.2 - 0.5 (preferably in the lower region). Even so, around 0.1 - 0.7 might do the trick on smaller trees. For the topology, the acceptance ratios will typically be much lower, and cannot really be tuned. The acceptance ratios can be inspected in the info file. For larger trees, consider increasing the weight for how often tree moves are carried out. See the example and option sections below for more information on how to set the tuning parameters.
 
-===Final runs===
+###Final runs
 For your final runs, the number of iterations required and a suitable thinning factor will depend on the size of your input. No exact numbers can be provided; you will have to rely on "common sense", and analyses (see below) ;-)  You probably want to perform 2 - 4 independent "parallel" MCMC chains to be able to conduct proper convergence diagnostics.
 
 ----
 
 
-== ANALYSIS ==
+## ANALYSIS ==
 As in most MCMC inference tools, you will need to verify that the chain has been mixing properly and reached converg
 ence to the posterior distribution. However, ultimately, you should be rewarded with obtaining the full probabilisti
 c picture, and not just a point sample.
@@ -263,7 +249,7 @@ ning how many. Such measures typically include Gelman-Rubin diagnostics, effecti
 e reduction factor (PSRF), sample autocorrelation, and manual inspection of the agreement of log-likelihoods, trees
 and parameter estimates for parallel chains.
 
-=== Convergence diagnostics and analysis tools ===
+### Convergence diagnostics and analysis tools 
 
 Several MCMC-tailored analysis softwares exist, among them:
   * The [http://cran.r-project.org CRAN R] package [http://cran.r-project.org/web/packages/coda/index.html CODA].
@@ -275,7 +261,7 @@ The following shows a trace in [VMCMC VMCMC] of the unnormalized posterior densi
 
 [http://jprime.googlecode.com/files/DLRS_convergence.png]
 
-=== "Hello world!" parameter analysis ===
+### "Hello world!" parameter analysis 
 
 Generally, CRAN R is suitable for many types of analyses. For instance, you could read and plot the duplication rate in R thus:
 {{{
@@ -292,7 +278,7 @@ $ cut -f9 myoutput.mcmc | tail -5000 | sort | uniq -c | sort -n
 This will quickly identify the maximum probability tree among the 5,000 samples.
 
 
-=== Common tasks ===
+### Common tasks 
 In general, we have the following recommendations for some common analyses:
 
 *Guest tree point estimate:* If you need a point estimate, pick the maximum probability tree. Unless coinciding with
@@ -313,7 +299,7 @@ t approach is to compute a tree distance metric such as Robinson-Foulds, which c
 ----
 
 
-== OPTIONS ==
+## OPTIONS ==
 Delirious comes with a large number of user options; please don't feel overwhelmed! Some of the more commonly used ones are detailed below. You can always type
 {{{
 java -jar jprime-X.Y.Z.jar Delirious -h
@@ -363,8 +349,8 @@ Should the default discretization settings not be satisfactory, you can change t
 
 ----
 
-== EXAMPLES ==
-=== 1: Synthetic gene family ===
+## EXAMPLES ==
+### 1: Synthetic gene family 
 A synthetic mammal protein family (the same as used in the tutorial above).
 
   * [http://jprime.googlecode.com/files/dlrs_example_1.stree dlrs_example_1.stree] (host tree)
@@ -378,7 +364,7 @@ java -Xms128m -Xmx256m -jar jprime-X.Y.Z.jar Delirious -o dlrs_example_1.mcmc -i
 _1.stree dlrs_example_1.fa dlrs_example_1.map
 }}}
 
-=== 2: Yeast orthologs ===
+### 2: Yeast orthologs 
 
 Family no. 1,975 from the [http://wolfe.gen.tcd.ie/ygob/ Yeast Gene Order Browser (YGOB)].
 
@@ -393,7 +379,7 @@ java -Xms128m -Xmx256m -jar jprime-X.Y.Z.jar Delirious -o dlrs_example_2.mcmc -i
 }}}
 
 
-=== 3: ABCA subfamily ===
+### 3: ABCA subfamily 
 The ABCA subfamily for some vertebrates. 12 gene members in human.
 
   * [http://jprime.googlecode.com/files/dlrs_example_3.stree dlrs_example_3.stree] (host tree)
@@ -410,7 +396,7 @@ Note: This will be a long and time-consuming MCMC chain.
 
 ----
 
-== FAQ ==
+## FAQ
 
 *Q1) What kind of trees and tree formats does Delirious support?*
 
