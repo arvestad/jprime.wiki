@@ -51,7 +51,7 @@ _Sjöstrand, J, Sennblad, B, Arvestad, L, Lagergren, J (2012) [DLRS: Gene tree e
 ## WORKFLOW
 A typical workflow may look like this. More details are found below.
 
-[https://github.com/arvestad/jprime/tree/master/jprime/figures/DLRS_workflow.png]
+[https://raw.githubusercontent.com/arvestad/jprime/tree/master/jprime/figures/DLRS_workflow.png]
 
 
 ----
@@ -71,7 +71,7 @@ Alternatively, one can specify absolute times using special formatting:
 The host tree must be clock-like (ultrametric), with time 0 at the leaves and time >0 at the root, and a "stem" with timespan >0 (in the above example this was set to 41.0). The scale of the dates can be any unit: *they will be rescaled internally prior to running so that the root time is 1.0, and the output will refer to this scaling*, and not the original values. The scale factor is included in the info output file. The algorithm will use a discretization of the host tree. The default settings may be changed according to the options shown below.
 
 
-[https://github.com/arvestad/jprime/tree/master/jprime/figures/Delirious_discretization_2.png]
+[https://raw.githubusercontent.com/arvestad/jprime/tree/master/jprime/figures/Delirious_discretization_2.png]
 
 
 A good resource for divergence times is [[http://www.timetree.org]]. If you cannot find references to reliable divergence times, you will need to date the tree yourself. Typically, this is achieved by obtaining a set of "core" gene families believed to be congruent with the species tree (monocopy syntenic orthologs, housekeeping genes, etc.). These can then be aligned, and divergence times be acquired with a suitable application using a concatenated multiple locus sequence alignment (MLSA), i.e., a _supergene_.
@@ -261,7 +261,7 @@ Several MCMC-tailored analysis softwares exist, among them:
 
 The following shows a trace in VMCMC of the unnormalized posterior density of a short MCMC chain, along with a potential choice of burn-in period length.
 
-[https://github.com/arvestad/jprime/tree/master/jprime/figures/DLRS_convergence.png]
+[https://raw.githubusercontent.com/arvestad/jprime/tree/master/jprime/figures/DLRS_convergence.png]
 
 ### "Hello world!" parameter analysis 
 
@@ -355,9 +355,9 @@ Should the default discretization settings not be satisfactory, you can change t
 ### 1: Synthetic gene family 
 A synthetic mammal protein family (the same as used in the tutorial above).
 
-  * [dlrs_example_1.stree](https://github.com/arvestad/jprime/tree/master/jprime/sample_data/dlrs_example_1.stree) (host tree)
-  * [dlrs_example_1.fa](https://github.com/arvestad/jprime/tree/master/jprime/sample_data/dlrs_example_1.fa) (protein MSA)
-  * [dlrs_example_1.map](https://github.com/arvestad/jprime/tree/master/jprime/sample_data/dlrs_example_1.map) (guest-to-host leaf map)
+  * [dlrs_example_1.stree](https://raw.githubusercontent.com/arvestad/jprime/tree/master/jprime/sample_data/dlrs_example_1.stree) (host tree)
+  * [dlrs_example_1.fa](https://raw.githubusercontent.com/arvestad/jprime/tree/master/jprime/sample_data/dlrs_example_1.fa) (protein MSA)
+  * [dlrs_example_1.map](https://raw.githubusercontent.com/arvestad/jprime/tree/master/jprime/sample_data/dlrs_example_1.map) (guest-to-host leaf map)
 
 Fancying 1,000,000 iterations, sampling every 200th iteration, and using the JTT substitution model, we may get some
 thing like:
@@ -370,10 +370,10 @@ _1.stree dlrs_example_1.fa dlrs_example_1.map
 
 Family no. 1,975 from the [Yeast Gene Order Browser (YGOB)](http://wolfe.gen.tcd.ie/ygob/).
 
-  * [dlrs_example_2.stree](https://github.com/arvestad/jprime/tree/master/jprime/sample_data/dlrs_example_2.stree) (host tree)
-  * [dlrs_example_2.fa](https://github.com/arvestad/jprime/tree/master/jprime/sample_data/dlrs_example_2.fa) (protein MSA)
-  * [dlrs_example_2.map](https://github.com/arvestad/jprime/tree/master/jprime/sample_data/dlrs_example_2.map) (guest-to-host leaf map)
-  * [dlrs_example_2.gtree](https://github.com/arvestad/jprime/tree/master/jprime/sample_data/dlrs_example_2.gtree) (guest tree)
+  * [dlrs_example_2.stree](https://raw.githubusercontent.com/arvestad/jprime/tree/master/jprime/sample_data/dlrs_example_2.stree) (host tree)
+  * [dlrs_example_2.fa](https://raw.githubusercontent.com/arvestad/jprime/tree/master/jprime/sample_data/dlrs_example_2.fa) (protein MSA)
+  * [dlrs_example_2.map](https://raw.githubusercontent.com/arvestad/jprime/tree/master/jprime/sample_data/dlrs_example_2.map) (guest-to-host leaf map)
+  * [dlrs_example_2.gtree](https://raw.githubusercontent.com/arvestad/jprime/tree/master/jprime/sample_data/dlrs_example_2.gtree) (guest tree)
 
 If we hypothesize that we have only orthologs, save for a predicted WGD, and we wish to fix this tree and output branch lengths with the samples, we might execute:
 ```
@@ -384,9 +384,9 @@ java -Xms128m -Xmx256m -jar jprime-X.Y.Z.jar Delirious -o dlrs_example_2.mcmc -i
 ### 3: ABCA subfamily 
 The ABCA subfamily for some vertebrates. 12 gene members in human.
 
-  * [dlrs_example_3.stree](https://github.com/arvestad/jprime/tree/master/jprime/sample_data/dlrs_example_3.stree) (host tree)
-  * [dlrs_example_3.fa](https://github.com/arvestad/jprime/tree/master/jprime/sample_data/dlrs_example_3.fa) (protein MSA trimmed of uninformative positions)
-  * [dlrs_example_3.map](https://github.com/arvestad/jprime/tree/master/jprime/sample_data/dlrs_example_3.map) (guest-to-host leaf map)
+  * [dlrs_example_3.stree](https://raw.githubusercontent.com/arvestad/jprime/tree/master/jprime/sample_data/dlrs_example_3.stree) (host tree)
+  * [dlrs_example_3.fa](https://raw.githubusercontent.com/arvestad/jprime/tree/master/jprime/sample_data/dlrs_example_3.fa) (protein MSA trimmed of uninformative positions)
+  * [dlrs_example_3.map](https://raw.githubusercontent.com/arvestad/jprime/tree/master/jprime/sample_data/dlrs_example_3.map) (guest-to-host leaf map)
 
 On this larger family, we might want to model site rate heterogeneity, achieve some more reasonable acceptance rates by changing the tuning parameters based on pilot runs, and increase the how often the guest tree topology and the branch lengths are perturbed:
 ```
