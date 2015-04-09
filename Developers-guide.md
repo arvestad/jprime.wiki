@@ -10,7 +10,7 @@ How to get started as a developer (not an end-user)
 Below summary refers to Eclipse. Use of !NetBeans, etc. should be similar.
 The latest verified version is shown within brackets.
 
-  1. Download and install Eclipse `[Eclipse Helios]`.
+  1. Download and install Eclipse.
     * You probably want to set the default encoding to UTF-8 in Eclipse for both "Eclipse -> Preferences -> General -> Workspace" and all text content types under "Eclipse -> Preferences -> General -> Content Types".
     * You probably want to show .resource files in Eclipse. This can be changed by pressing the small down-arrow in the Package Explorer, and then clicking "Filters...".
     * To run Eclipse smoothly, you probably want edit eclipse.ini to set the path to the VM and set decent memory allocation settings.
@@ -29,7 +29,9 @@ The latest verified version is shown within brackets.
 As mentioned, the source code is under version control using Subversion (SVN). Please note that "dot directories", target directories, and similar should not be under version control, i.e. they should be added to `svn:ignore`.
 
 ## Builds
-Builds are handled using the very competent (and alas complex) framework Maven. In particular, Maven takes care of all external dependencies (see also below). For creating releases, see [CreatingReleases this wiki page].
+Builds are handled using the very competent (and alas complex)
+framework Maven. In particular, Maven takes care of all external
+dependencies (see also below). For creating releases, see [Creating Releases].
 
 ## File structure
 The source file structure adheres to the Maven standard directory layout (as a subset thereof). Before adding new root folders, consider using a folder name proposed by this standard. Of particular importance are:
