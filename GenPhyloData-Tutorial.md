@@ -4,18 +4,18 @@ JPrIME-GenPhyloData is a suite of tools to generate realistic synthetic (a.k.a _
 
 1. **HostTreeGen** - for generating a bifurcating tree from scratch, typically a species tree.
 2. **GuestTreeGen** - for generating a bifurcating tree that evolves w.r.t. a given host tree. This is suitable for simulating gene family evolution.
-3. '*BranchRelaxer** - for relaxing on the molecular clock assumptions of (1) or (2).
+3. **BranchRelaxer** - for relaxing on the molecular clock assumptions of (1) or (2).
 
 Additionally, as a 4th stage, it should be easy to use an external tool for creating realistic artificial sequences for the host or guest tree leaves (i.e. taxa or genes).
 
-The tools of !GenPhyloData are described seperately below.
+The tools of GenPhyloData are described seperately below.
 
 ----
 
 ## DOWNLOAD
 
 
-!GenPhyloData is not distributed as a binary, but is included in the JPrIME JAR file, which can be obtained from the [http://code.google.com/p/jprime/downloads downloads page].
+GenPhyloData is not distributed as a binary, but is included in the JPrIME JAR file, which can be obtained from the [download page](http://code.google.com/p/jprime/downloads).
 
 ----
 
@@ -30,7 +30,7 @@ GenPhyloData has been published [here](http://www.biomedcentral.com/1471-2105/14
 ## HOSTTREEGEN
 ![](https://raw.githubusercontent.com/arvestad/jprime/master/jprime/figures/HostTreeGen.png)
 
-!HostTreeGen is a tool to generate bifurcating tree topologies according to a birth-death process. The user inputs a time interval over which the process should take place, along with birth and death rates. Lineages which fail to reach the end of the interval are pruned away. There are additional options regarding, e.g:
+HostTreeGen is a tool to generate bifurcating tree topologies according to a birth-death process. The user inputs a time interval over which the process should take place, along with birth and death rates. Lineages which fail to reach the end of the interval are pruned away. There are additional options regarding, e.g:
   * Desired number of leaves.
   * Taxon sampling probability.
   * Overriding stem edge time (i.e., the edge predating the root split).
