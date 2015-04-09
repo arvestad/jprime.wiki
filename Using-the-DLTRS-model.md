@@ -1,5 +1,7 @@
 A tutorial for DLTRS (also known as _Deleterious_).
 
+![](https://raw.githubusercontent.com/arvestad/jprime/master/jprime/figures/DLTRS.png)
+
 
 ## INTRODUCTION
 
@@ -25,7 +27,7 @@ Hence the name DLTRS = duplications, losses, transfers, rates & sequence evoluti
   * a supplementary info file with settings, proposal acceptance ratios, etc.
 
 *Since so many properties of Deleterious are shared with Delirious, we
- will often refer to the [DLRS tutorial of the latter] in order to
+ will often refer to the [[DLRS tutorial of the latter|Using the DLRS model]] in order to
  keep information comprehensive and up-to-date. If you want to get
  started quickly, we suggest that you download and try  Example 1
  (below), which can be found below, and have a look at it while
@@ -63,7 +65,7 @@ A typical workflow may look like this. More details are found below.
 
 The required input files to Deleterious are exactly the same as for
 Delirious. Therefore, please consult the
-[DLRS#INPUT Delirious input tutorial] for details. As mentioned above,
+[[DLRS|Using the DLRS model]] tutorial for details. As mentioned above,
 these consist of 1) a host tree with divergence times on the Newick
 format, 2) a multiple sequence alignment on the FASTA format, and 3) a
 file relating each sequence to each extant taxon.
@@ -195,9 +197,9 @@ Should the default discretization settings not be satisfactory, you can change t
 ### 1: Mollicutes
 A microbial gene family of Mollicutes within the Firmicutes phylum. These typically lack a cell wall, and are often pathogenic, such as _Mycoplasma_.
 
-  * [https://raw.githubusercontent.com/arvestad/jprime/master/jprime/sample_data/dltrs_example_1.stree dltrs_example_1.stree] (host tree)
-  * [https://raw.githubusercontent.com/arvestad/jprime/master/jprime/sample_data/dltrs_example_1.fa dltrs_example_1.fa] (protein MSA)
-  * [https://raw.githubusercontent.com/arvestad/jprime/master/jprime/sample_data/dltrs_example_1.map dltrs_example_1.map] (guest-to-host leaf map)
+  * [dltrs_example_1.stree](https://raw.githubusercontent.com/arvestad/jprime/master/jprime/sample_data/dltrs_example_1.stree) (host tree)
+  * [dltrs_example_1.fa](https://raw.githubusercontent.com/arvestad/jprime/master/jprime/sample_data/dltrs_example_1.fa) (protein MSA)
+  * [dltrs_example_1.map](https://raw.githubusercontent.com/arvestad/jprime/master/jprime/sample_data/dltrs_example_1.map) (guest-to-host leaf map)
 
 Fancying 1,000,000 iterations, sampling every 200th iteration, and using the JTT substitution model, we may get something like:
 ```
@@ -207,9 +209,9 @@ java -Xms128m -Xmx256m -jar jprime-X.Y.Z.jar Deleterious -o dltrs_example_1.mcmc
 ### 2: More Mollicutes
 Another Mollicutes gene family. This family has a weak signal, resulting in many low-probability trees. Here, a consensus tree may provide some information. Future extensions of JPrIME and related tools may aid in inspecting the tree space in other fashions.
 
-  * [https://raw.githubusercontent.com/arvestad/jprime/master/jprime/sample_data/dltrs_example_2.stree dltrs_example_2.stree] (host tree)
-  * [https://raw.githubusercontent.com/arvestad/jprime/master/jprime/sample_data/dltrs_example_2.fa dltrs_example_2.fa] (protein MSA)
-  * [https://raw.githubusercontent.com/arvestad/jprime/master/jprime/sample_data/dltrs_example_2.map dltrs_example_2.map] (guest-to-host leaf map)
+  * [dltrs_example_2.stree](https://raw.githubusercontent.com/arvestad/jprime/master/jprime/sample_data/dltrs_example_2.stree) (host tree)
+  * [dltrs_example_2.fa](https://raw.githubusercontent.com/arvestad/jprime/master/jprime/sample_data/dltrs_example_2.fa) (protein MSA)
+  * [dltrs_example_2.map](https://raw.githubusercontent.com/arvestad/jprime/master/jprime/sample_data/dltrs_example_2.map) (guest-to-host leaf map)
 
 Here, we might try to improve the MCMC mixing a bit by reducing the duplication and loss rate suggestion boldness, and increasing the relative proportion of branch-swapping operations:
 ```
@@ -223,10 +225,10 @@ java -Xms128m -Xmx256m -jar mypath/jprime-X.Y.Z.jar Deleterious -o dltrs_example
 
 Since Deleterious shares most aspects with its sibling application Delirious, we refer to the [DLRS#FAQ FAQ of Delirious] for most issues. There are, however some differences, notably in discretization and running time.
 
-*Q1) What is a reasonable discretization for Deleterious? And what about tree sizes?*
+**Q1) What is a reasonable discretization for Deleterious? And what about tree sizes?**
 
 A1) That depends. Deleterious is an advanced and already fairly optimized application, which solves systems of ordinary differential equations and performs sophisticated dynamic programming during MCMC iterations. As such, it is time-consuming, and you will have to strike a balance between speed and precision in terms of discretization density. Note, however, that the discretization is carried out on an edge generation-basis (see the figure above). Therefore, an edge generation typically needs fewer points than an edge in Delirious. Also, since transfer events are supported, Deleterious does not need as many points as Delirious on the stem edge in order to cope with odd trees during tree exploration. Try using the default discretization, and if it is too demanding, decrease the density gradually. You cannot, however, expect to run Deleterious on host trees larger than, say, 20 extant taxa. In that case wou will have to resort to more crude methods. Note also that the running time is linear in the number of guest tree sequences.
 
-*Q2) LGT events always occur between disjoint donor- and recipient species lineages. What about intra-species transfer?*
+**Q2) LGT events always occur between disjoint donor- and recipient species lineages. What about intra-species transfer?**
 
 A2) This is an interesting question. Such events will appear as duplications in the model. Therefore, the inferred duplication rate will encompass both intra-species transfers and, e.g., tandem duplications, whereas the transfer rate will capture inter-species transfer.
