@@ -402,19 +402,19 @@ Note: This will be a long and time-consuming MCMC chain.
 
 ## FAQ
 
-*Q1) What kind of trees and tree formats does Delirious support?*
+**Q1) What kind of trees and tree formats does Delirious support?**
 
 A1) Delirious uses strictly bifurcating rooted trees. This goes for both host and guest tree, and any input must comply with this. At the moment only input trees on the Newick format are supported.
 
-*Q2) What kind of MSA formats does Delirious support?*
+**Q2) What kind of MSA formats does Delirious support?**
 
 A2) At the moment, only the FASTA format is supported.
 
-*Q3) I get errors that seem to be related to the guest or species names. What could be wrong?*
+**Q3) I get errors that seem to be related to the guest or species names. What could be wrong?**
 
 A3) Make sure that the guest-to-host mapping file refers precisely to the sequence names and host tree leaves (they are case sensitive). Also, please note that the mapping file should only reference guest sequences by IDs (typically accessions). See the input instructions above for more info. If '|' characters in the FASTA header is still causing issues, try replacing them with e.g. '`_`' in the MSA file and the mapping file.
 
-*Q4) I get an error about "Division with zero" when I try to start Delirious. What's wrong?*
+**Q4) I get an error about "Division with zero" when I try to start Delirious. What's wrong?**
 
 A4) This means that the initial state is so poor that its probability gets rounded to zero. You might want to check these things:
   1. Do you have a reasonable time for the stem edge? We recommend somewhere between 20%-100% of the root-to-leaf time. Check that this isn't set orders of magnitude smaller.
@@ -422,35 +422,35 @@ A4) This means that the initial state is so poor that its probability gets round
   3. Perhaps the initial values for the duplication or loss rate are inappropriate. Try setting some user-defined initial values.
   4. Perhaps the initial guest tree is too unrealistic. Try estimating a better topology, either by option -g NJ or option -fp. Perhaps try to infer a tree with branch lengths using some external method, such as MEGA.
 
-*Q5) Can I easily get a hold of divergence times for the host tree?*
+**Q5) Can I easily get a hold of divergence times for the host tree?**
 
 A5) That depends. Reasonable estimates can often be obtained from the excellent initiative http://www.timetree.org. If these are missing or seem unreasonable due to a large variance, you will have to date a tree yourself using one of the methods mentioned in the instructions above, preferably using a clock relaxation technique similar to what you use in Delirious, e.g., _iid_ gamma edge rates.
 
-*Q6) Does Delirious support GTR?*
+**Q6) Does Delirious support GTR?**
 
 A6) No, not at this point. Only empirical and fixed-parameter substitution models are included. You may, however, make an _a priori_ estimate of such parameters using e.g. [jMODELTEST](http://darwin.uvigo.es/software/jmodeltest.html), and then feeding them into Delirious.
 
-*Q7) Does Delirious support separate partitions of MSA data corresponding to multiple loci (having separate substitution models / parameters)?*
+**Q7) Does Delirious support separate partitions of MSA data corresponding to multiple loci (having separate substitution models / parameters)?**
 
 A7) No, not yet, although this may be included in the future.
 
 
-*Q8) What is reasonable for the stem edge timespan and discretisation density?*
+**Q8) What is reasonable for the stem edge timespan and discretisation density?**
 
 A8) The timespan of the stem edge should be set to some reasonable value, e.g. 25-150% of the root-to-leaf-time. If you expect multiple out-paralogs to occur prior to the species tree root, then the upper range should probably be used. Having a long stem edge timespan will reduce the duplication-loss rates slightly, although this is often marginal in consideration of the overall timespan of the species tree. As for the discretization of the stem edge, the default value ought to do the trick in most cases. However, you may need to increase it if it causes issues during the run, or decrease it if the running time seems too burdensome. The number of points (specified through option `-dstem n`) must be sufficient for accomodating strange guest trees when moving  through tree space, but should ideally be as small as possible to reduce running time.
 
-*Q9) Does Delirious support parallelization?*
+**Q9) Does Delirious support parallelization?**
 
 A9) Not at the moment. It is possible that future versions will include support for multiple cores (in particular when Java 7+ has become sufficiently adopted). MPI support for multiple compute nodes seems more unlikely. In such a scenario, we might opt instead for inclusion of a Hadoop/Map-Reduce framework
 
-*Q10) Does Delirious support Markov-coupled MCMC (MC^3)?*
+**Q10) Does Delirious support Markov-coupled MCMC (MC^3)?**
 
 A10) Not at the moment. We are, however, pursuing efforts of improving exploration of the tree space for large trees.
 
-*Q11) I'm providing my own initial guest tree, but it seems to cause issues. Why?*
+**Q11) I'm providing my own initial guest tree, but it seems to cause issues. Why?**
 
 A11) As stated above, the guest tree must be rooted and provided on the Newick format. Many applications will generate unrooted trees such as "(A,B,C)". In this case make a qualified guess, or simply pick an arbitrary root such as "((A,B),C)". If the tree contains branch lengths, it might be easiest just to remove them first.
 
-*Q12) Why do I get an error about "Compound not found" when I try to start the application?*
+**Q12) Why do I get an error about "Compound not found" when I try to start the application?**
 
 A12) You probably have peptide data but are using a nucleotide substitution model. Set a suitable model with option -sm.
