@@ -1,6 +1,6 @@
 A tutorial for using DLRS (also known as *Delirious*).
 
-![](https://raw.githubusercontent.com/arvestad/jprime/master/jprime/figures/DLRS_3.png)
+![](https://www.dropbox.com/s/cz4w8ux6sf8zz40/DLRS_icon.png?dl=1)
 
 ## INTRODUCTION
 
