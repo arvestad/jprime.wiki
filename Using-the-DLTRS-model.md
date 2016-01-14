@@ -55,8 +55,7 @@ The best reference for the DLTRS software is currently
 ## WORKFLOW
 A typical workflow may look like this. More details are found below.
 
-![](https://raw.githubusercontent.com/arvestad/jprime/master/jprime/figures/DLTRS_workflow.png)
-
+![](https://www.dropbox.com/s/h5m7w7y8myy19be/DLTRS_workflow.png?dl=1)
 ----
 
 
@@ -81,8 +80,7 @@ on sub-dividing contemporary "edge generations". The default settings
 may be changed according to the options shown below.
 
  
-![](https://raw.githubusercontent.com/arvestad/jprime/master/jprime/figures/Deleterious_discretization.png)
-
+![](https://www.dropbox.com/s/dokkpvja2jng3zy/Deleterious_discretization.png?dl=1)
 ----
 
 
