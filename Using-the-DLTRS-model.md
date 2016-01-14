@@ -1,6 +1,6 @@
 A tutorial for DLTRS (also known as _Deleterious_).
 
-![](https://www.dropbox.com/s/08qfs8pewq8at66/DLTRS_icon.png?dl=0)
+![](https://www.dropbox.com/s/08qfs8pewq8at66/DLTRS_icon.png?dl=1)
 
 ## INTRODUCTION
 
