@@ -179,7 +179,7 @@ Note however, that the host tree and guest tree must be ultrametric and temporal
 ----
 
 ## SEQUENCES
-If you wish to produce synthetic sequence data for your trees, you may use, e.g., [SeqGen](http://tree.bio.ed.ac.uk/software/seqgen/) (Rambaut, 2002), 
+If you wish to produce synthetic sequence data for your trees, you may use, e.g., [Seq-Gen](http://tree.bio.ed.ac.uk/software/seqgen/) (Rambaut, 2002), 
 which supports a wide range of popular models of molecular sequence evolution for nucleotide, amino acid or codon data. Such programs typically support modelling also indels, 
 gaps, and site rate heterogeneity.
 
