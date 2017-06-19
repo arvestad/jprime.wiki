@@ -72,7 +72,7 @@ Alternatively, one can specify absolute times using special formatting:
 The host tree must be clock-like (ultrametric), with time 0 at the leaves and time >0 at the root, and a "stem" with timespan >0 (in the above example this was set to 41.0). The scale of the dates can be any unit: *they will be rescaled internally prior to running so that the root time is 1.0, and the output will refer to this scaling*, and not the original values. The scale factor is included in the info output file. The algorithm will use a discretization of the host tree. The default settings may be changed according to the options shown below.
 
 
-![](https://raw.githubusercontent.com/arvestad/jprime/tree/master/jprime/figures/Delirious_discretization_2.png)
+[[https://raw.githubusercontent.com/arvestad/jprime/master/figures/Delirious_discretization_2.png|alt=Delirious_discretization_2]]
 
 
 A good resource for divergence times is [[http://www.timetree.org]]. If you cannot find references to reliable divergence times, you will need to date the tree yourself. Typically, this is achieved by obtaining a set of "core" gene families believed to be congruent with the species tree (monocopy syntenic orthologs, housekeeping genes, etc.). These can then be aligned, and divergence times be acquired with a suitable application using a concatenated multiple locus sequence alignment (MLSA), i.e., a _supergene_.
@@ -262,7 +262,7 @@ Several MCMC-tailored analysis softwares exist, among them:
 
 The following shows a trace in VMCMC of the unnormalized posterior density of a short MCMC chain, along with a potential choice of burn-in period length.
 
-![](https://raw.githubusercontent.com/arvestad/jprime/tree/master/jprime/figures/DLRS_convergence.png)
+[[https://raw.githubusercontent.com/arvestad/jprime/master/figures/DLRS_convergence.png|alt=DLRS_convergence]]
 
 ### "Hello world!" parameter analysis 
 
