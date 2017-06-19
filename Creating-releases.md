@@ -1,8 +1,4 @@
-
 # How to create releases of JPrIME
-
-** Warning: this text is out of date.** It is referring to SVN and
-   Google code, while we have emigrated to GitHub. 
 
 Naturally, we use Maven for building and packaging. The pom.xml has been set to JAR packaging, and also to use the Maven Shade plugin. This means that when packaging, two kinds of output should be generated in the target directory:
   * An original (small) JPrIME JAR file.
@@ -12,6 +8,6 @@ Naturally, we use Maven for building and packaging. The pom.xml has been set to 
 
   1. Create the shaded JAR package. E.g., in Eclipse: right-click the project root folder and select "Run as -> Maven clean", then "Run as -> Maven package" or possibly "Run as -> Maven install". Alternatively, from the command prompt: `mvn clean` then `mvn package`.
   2. Rename the shaded snapshot JAR file to jprime-x.y.z.jar with a suitable x.y.z.
-  3. Add it to Downloads on Google Code along with the current SVN revision. This can be seen e.g. from the SVN repository view in Eclipse.
+  3. A new release can be created by navigating to the releases tab on the github repository page and following these instructions: https://help.github.com/articles/creating-releases/
 
 On a side note: a tool for listing all (non-transitive) dependencies from the root pom.xml can be found in `jprime/src/main/python/getmavendependencies/GetMavenDependencies.py`
