@@ -28,7 +28,7 @@ GenPhyloData has been published [here](http://www.biomedcentral.com/1471-2105/14
 ----
 
 ## HOSTTREEGEN
-![](https://raw.githubusercontent.com/arvestad/jprime/master/jprime/figures/HostTreeGen.png)
+[[https://raw.githubusercontent.com/arvestad/jprime/master/figures/HostTreeGen.png|alt=HostTreeGen]]
 
 HostTreeGen is a tool to generate bifurcating tree topologies according to a birth-death process. The user inputs a time interval over which the process should take place, along with birth and death rates. Lineages which fail to reach the end of the interval are pruned away. There are additional options regarding, e.g:
   * Desired number of leaves.
@@ -66,7 +66,7 @@ This will also force the produced tree to retain this split after pruning, i.e.,
 ----
 
 ## GUESTTREEGEN
-![](https://raw.githubusercontent.com/arvestad/jprime/master/jprime/figures/GuestTreeGen.png)
+[[https://raw.githubusercontent.com/arvestad/jprime/master/figures/GuestTreeGen.png|alt=GuestTreeGen]]
 
 GuestTreeGen is a tool to generate bifurcating "guest" trees that evolve over a known "host" tree according to a birth-death-like process. This is particularly well suited for creating realistic artificial gene families in light of a known taxonomy. The user inputs the host tree over which the process should take place, along with duplication, loss, and lateral transfer rates. The host tree must be rooted, bifurcating, and be dated with ultrametric (_clock-like_) branch lengths. Guest tree lineages which fail to reach the leaves of the host tree are pruned away. There are a plethora of options, such as:
   * Min/max desired number of guest leaves.
@@ -117,7 +117,7 @@ G17     vv_acarolinensis3
 ----
 
 ## BRANCHRELAXER
-![](https://raw.githubusercontent.com/arvestad/jprime/master/jprime/figures/BranchRelaxer.png)
+[[https://raw.githubusercontent.com/arvestad/jprime/master/figures/BranchRelaxer.png|alt=BranchRelaxer]]
 
 The trees produced in (1) and (2) are ultrametric (_clock-like_). In order to obtain more realistic branch lengths, this application enables relaxing the molecular clock by rescaling the lengths by heterogeneous rates. A number of popular techniques are supported, including:
   * Constant rescaling of the clock-like lengths.
@@ -189,7 +189,7 @@ A more recent application to model whole genomes at a time is [ALF](http://www.c
 ----
 
 ## HYBRIDISATIONS
-![](https://raw.githubusercontent.com/arvestad/jprime/master/jprime/figures/graph_w_extinctions_mpr.png)
+[[https://raw.githubusercontent.com/arvestad/jprime/master/figures/graph_w_extinctions_mpr.png|alt=graph_w_extinctions_mpr]]
 
 GuestTreeGen has been extended with the ability to generate
 bifurcating guest trees with duplication and
