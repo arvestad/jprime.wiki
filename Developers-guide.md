@@ -7,7 +7,7 @@ Below summary refers to Eclipse. Use of !NetBeans, etc. should be similar.
 The latest verified version is shown within brackets.
 
   1. Download and install Eclipse.
-    * You probably want to set the default encoding to UTF-8 in Eclipse for both "Eclipse -> Preferences -> General -> Workspace" and all text content types under "Eclipse -> Preferences -> General -> Content Types".
+    * You probably want to set the default encoding to UTF-8 in Eclipse for both `Eclipse -> Preferences -> General -> Workspace` and all text content types under `Eclipse -> Preferences -> General -> Content Types`.
     * You probably want to show .resource files in Eclipse. This can be changed by pressing the small down-arrow in the Package Explorer, and then clicking "Filters...".
     * To run Eclipse smoothly, you probably want edit eclipse.ini to set the path to the VM and set decent memory allocation settings.
   2. Install recommended Eclipse plugins or corresponding required tools:
@@ -16,10 +16,10 @@ The latest verified version is shown within brackets.
   3. Go to the master branch of the jprime github page `https://github.com/arvestad/jprime` and click clone or download and copy the link to the `jprime.git` file.
   4. Open up a command line terminal and navigate to a suitable location and enter `git clone https://github.com/arvestad/jprime.git`
   5. You should create your own branch so that you do not modify the master branch of jprime, this can be done by entering `git checkout -b [name_of_your_new_branch]`
-  6. Open up a new workspace in Eclipse and then select File -> Import -> Maven -> Existing Maven Project, now navigate to the directory where you cloned the git repo into where a Maven pom.xml file should be present, select it and click finish.
+  6. Open up a new workspace in Eclipse and then select `File -> Import -> Maven -> Existing Maven Project`, now navigate to the directory where you cloned the git repo into where a Maven `pom.xml` file should be present, select it and click finish.
   7. If you want to be able to use git integration in Eclipse you can right click on `jprime` in the Package Explorer and select `Team -> Share Project… -> Git -> jprime.git`
   8. Make sure you set up Eclipse to use the same version of JDK as is specified by the Maven pom.xml file (currently 1.8 at the time of writing).
-  9. Now everything should be set up and ready to go, you can right click `jprime` in the Package Explorer and do Run As -> Maven Install to build jprime, the compiled jprime JAR file should then end up in the target directory. 
+  9. Now everything should be set up and ready to go, you can right click `jprime` in the Package Explorer and do `Run As -> Maven Install` to build jprime, the compiled jprime JAR file should then end up in the target directory. 
 
 ## Builds
 Builds are handled using the very competent (and alas complex)
