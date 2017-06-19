@@ -14,6 +14,6 @@ For the advanced users, there is:
 
 The project was started by Jens Lagergren, Lars Arvestad and Bengt Sennblad. 
 
-Large parts of JPrIME can be attributed to Joel Sjöstrand. More recent contributors are Mehmood Alam Khan, Owais Mahmudi, Ikram Ullah, Raja Hashim Ali, and Sayyed Auwn Muhammad.
+Large parts of JPrIME can be attributed to Joel Sjöstrand. More recent contributors are Mehmood Alam Khan, Owais Mahmudi, Ikram Ullah, Raja Hashim Ali, Sayyed Auwn Muhammad and Gustaf Pihl.
 
-Most of this manual have been written by Joel Sjöstrand, with some edits by Lars Arvestad.
+Most of this manual have been written by Joel Sjöstrand, with some edits by Lars Arvestad and Gustaf Pihl.
