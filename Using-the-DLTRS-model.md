@@ -38,7 +38,7 @@ Hence the name DLTRS = duplications, losses, transfers, rates & sequence evoluti
 
 ## DOWNLOAD
 
-DLTRS is not distributed as a binary, but is included in the JPrIME JAR file, which can be obtained from the [downloads page](http://code.google.com/p/jprime/downloads).
+DLTRS is not distributed as a binary, but is included in the [JPrIME JAR file](https://stockholmuniversity.box.com/s/5axyx0n6i1xniibxtsomesgw1eh883hz), which is downloadable.
 
 
 ----
